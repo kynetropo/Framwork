@@ -8,7 +8,7 @@ name: Framework performance floors
 on:
   workflow_dispatch:
   push:
-    branches: [naresh]
+    branches: [naresh, blacksmith-perf]
     paths: ['.github/workflows/performance.yml']
 permissions:
   contents: read
@@ -20,7 +20,7 @@ defaults:
     shell: bash
 jobs:
   performance:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ github.ref_name == 'blacksmith-perf' && 'blacksmith-8vcpu-ubuntu-2404' || 'ubuntu-24.04' }}
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
